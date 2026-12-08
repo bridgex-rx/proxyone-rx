@@ -96,6 +96,14 @@ header .meta{font-size:13px;opacity:.95;margin-top:6px;display:flex;flex-wrap:wr
    {name:'مثال: مضاد حيوي ١ جم',amt:'قرص',freq:2,dur:7,food:'بعد الأكل',note:'كمّل الكورس كامل'},
    {name:'مثال: خافض للحرارة',amt:'قرص',freq:3,dur:5,food:'بعد الأكل'}]};
  }
+ if(!isDemo && rx.xp && Date.now() > rx.xp){
+  app.innerHTML='<div class="err" style="text-align:center;padding:34px 18px">'
+   +'<div style="font-size:44px;margin-bottom:10px">⏰</div>'
+   +'<h2 style="margin:0 0 10px">انتهت صلاحية الروشتة</h2>'
+   +'<p style="color:#64748b;line-height:1.8;margin:0">مدة صلاحية هذه الروشتة الإلكترونية قد انتهت.<br>برجاء مراجعة الصيدلية للحصول على روشتة محدّثة.</p>'
+   +'</div>';
+  throw new Error('rx expired');
+ }
  var RXID='rx_'+(rx.id||(rx.pt||'x')+'_'+(rx.dt||0));
  var store;
  try{store=JSON.parse(localStorage.getItem(RXID)||'{}')}catch(e){store={}}
